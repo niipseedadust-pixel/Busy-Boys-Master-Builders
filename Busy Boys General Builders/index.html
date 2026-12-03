@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111315">
+  <meta name="description" content="Busy Boys General Builders — building and construction services in Demat, Durban. Contact us for a quote.">
+  <title>Busy Boys General Builders | Durban</title>
+  <style>
+    :root {
+      --ink: #111315;
+      --ink-soft: #1b1f22;
+      --yellow: #f5c400;
+      --paper: #f5f5f2;
+      --muted: #aeb4b8;
+      --white: #fff;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+    .topbar {
+      background: var(--yellow);
+      color: var(--ink);
+      font-size: .88rem;
+      font-weight: 700;
+      padding: 9px 0;
+    }
+    .topbar .container { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    header {
+      background: var(--ink);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 5px 24px rgba(0,0,0,.18);
+    }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 900; letter-spacing: .02em; line-height: 1.05; }
+    .brand-mark {
+      width: 43px; height: 43px; display: grid; place-items: center;
+      background: var(--yellow); color: var(--ink); font-size: 1.15rem;
+      clip-path: polygon(0 0,100% 0,100% 75%,75% 100%,0 100%);
+    }
+    .brand small { display: block; color: var(--yellow); font-size: .66rem; letter-spacing: .2em; margin-top: 5px; }
+    .nav-links { display: flex; align-items: center; gap: 27px; font-size: .92rem; font-weight: 700; }
+    .nav-links a:hover { color: var(--yellow); }
+    .nav-cta, .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 13px 19px; background: var(--yellow); color: var(--ink);
+      font-weight: 900; border: 2px solid var(--yellow); transition: .2s ease;
+    }
+    .nav-cta:hover, .btn:hover { background: transparent; color: var(--yellow); }
+    .menu-toggle { display: none; background: none; border: 1px solid #555; color: white; padding: 9px 12px; font-size: 1.2rem; }
+    .hero {
+      color: var(--white); background:
+        linear-gradient(90deg, rgba(10,12,13,.94) 0%, rgba(10,12,13,.82) 48%, rgba(10,12,13,.42) 100%),
+        linear-gradient(135deg, #343a3d, #111315 58%, #4b4a40);
+      min-height: 620px; display: flex; align-items: center; position: relative; overflow: hidden;
+    }
+    .hero::after {
+      content: ""; position: absolute; right: -90px; bottom: -160px; width: 520px; height: 520px;
+      border: 55px solid rgba(245,196,0,.13); transform: rotate(45deg);
+    }
+    .hero-content { max-width: 720px; padding: 100px 0; position: relative; z-index: 1; }
+    .eyebrow { color: var(--yellow); text-transform: uppercase; letter-spacing: .22em; font-weight: 900; font-size: .78rem; }
+    h1 { font-size: clamp(2.8rem, 7vw, 5.6rem); line-height: .98; letter-spacing: -.055em; margin: 18px 0 24px; text-transform: uppercase; }
+    h1 span { color: var(--yellow); }
+    .hero p { max-width: 570px; color: #d3d7d9; font-size: 1.12rem; margin: 0 0 32px; }
+    .hero-actions { display: flex; gap: 13px; flex-wrap: wrap; }
+    .btn-outline { background: transparent; color: white; border-color: #8d9295; }
+    .btn-outline:hover { border-color: var(--yellow); color: var(--yellow); }
+    .trust-strip { background: var(--yellow); padding: 22px 0; }
+    .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: center; }
+    .trust-grid strong { display: block; font-size: 1.05rem; text-transform: uppercase; }
+    .trust-grid span { font-size: .85rem; }
+    section { padding: 88px 0; }
+    .section-head { max-width: 680px; margin-bottom: 38px; }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 3.3rem); line-height: 1.05; letter-spacing: -.04em; text-transform: uppercase; margin: 10px 0 15px; }
+    .section-head p { color: #62696d; margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 58px; align-items: center; }
+    .about-visual {
+      min-height: 410px; background:
+        linear-gradient(145deg, rgba(17,19,21,.15), rgba(17,19,21,.8)),
+        repeating-linear-gradient(135deg, #343a3d 0 18px, #2a3033 18px 36px);
+      position: relative; display: flex; align-items: end; padding: 28px; color: white;
+    }
+    .about-visual::before { content: "BB"; font-size: clamp(8rem, 20vw, 15rem); font-weight: 900; line-height: .8; color: rgba(245,196,0,.2); position: absolute; top: 22px; right: 22px; }
+    .about-visual div { position: relative; z-index: 1; border-left: 5px solid var(--yellow); padding-left: 17px; }
+    .about-visual strong { display: block; font-size: 1.7rem; text-transform: uppercase; }
+    .about-copy p { color: #5e666a; }
+    .check-list { list-style: none; padding: 0; margin: 25px 0 30px; display: grid; gap: 12px; }
+    .check-list li::before { content: "✓"; display: inline-grid; place-items: center; width: 23px; height: 23px; margin-right: 10px; background: var(--yellow); font-weight: 900; }
+    .services { background: #e9eae6; }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .service-card { background: white; padding: 27px; min-height: 210px; border-bottom: 4px solid transparent; transition: .2s; }
+    .service-card:hover { border-color: var(--yellow); transform: translateY(-4px); }
+    .service-number { color: #b4b9bb; font-weight: 900; font-size: .82rem; letter-spacing: .15em; }
+    .service-card h3 { text-transform: uppercase; font-size: 1.16rem; margin: 24px 0 9px; }
+    .service-card p { color: #697176; font-size: .94rem; margin: 0; }
+    .cta-band { background: var(--ink); color: white; padding: 58px 0; }
+    .cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .cta-inner h2 { margin: 0 0 8px; text-transform: uppercase; font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.05; }
+    .cta-inner p { margin: 0; color: var(--muted); }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 45px; align-items: start; }
+    .contact-details { display: grid; gap: 22px; margin: 30px 0; }
+    .contact-item { display: flex; gap: 15px; align-items: flex-start; }
+    .contact-icon { flex: 0 0 42px; height: 42px; display: grid; place-items: center; background: var(--yellow); font-size: 1.1rem; font-weight: 900; }
+    .contact-item strong { display: block; text-transform: uppercase; font-size: .88rem; }
+    .contact-item span, .contact-item a { color: #62696d; }
+    .map-wrap { min-height: 420px; background: #ddd; }
+    .map-wrap iframe { display: block; width: 100%; height: 420px; border: 0; }
+    footer { background: #0b0d0e; color: #c4c9cb; padding: 27px 0; font-size: .88rem; }
+    footer .container { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    footer strong { color: white; }
+    .whatsapp-float {
+      position: fixed; right: 22px; bottom: 22px; z-index: 30; width: 58px; height: 58px;
+      border-radius: 50%; display: grid; place-items: center; background: #20c66a; color: white;
+      font-size: 1.6rem; font-weight: 900; box-shadow: 0 7px 25px rgba(0,0,0,.25);
+    }
+    @media (max-width: 800px) {
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 78px; left: 0; right: 0; background: var(--ink); padding: 20px; flex-direction: column; align-items: stretch; gap: 18px; }
+      .nav-links.open { display: flex; }
+      .nav-cta { text-align: center; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+      .cta-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 540px) {
+      .container { width: min(var(--max), calc(100% - 30px)); }
+      .topbar .container { justify-content: center; text-align: center; }
+      .hero { min-height: 570px; }
+      .hero-content { padding: 78px 0; }
+      .trust-grid { grid-template-columns: 1fr; gap: 13px; }
+      section { padding: 66px 0; }
+      .service-grid { grid-template-columns: 1fr; }
+      .about-visual { min-height: 300px; }
+      .map-wrap, .map-wrap iframe { min-height: 340px; height: 340px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <span>BUILDING WITH PURPOSE. BUILDING WITH PRIDE.</span>
+      <span>Demat, Durban · Open 24 hours</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Busy Boys General Builders home">
+        <span class="brand-mark">BB</span>
+        <span>BUSY BOYS<small>GENERAL BUILDERS</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="https://wa.me/27603286865" target="_blank" rel="noopener">GET A QUOTE ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">Your local building team · Durban</div>
+          <h1>Built strong.<br><span>Built right.</span></h1>
+          <p>Busy Boys General Builders is ready to help bring your building project to life. Get in touch to discuss your plans and request a quote.</p>
+          <div class="hero-actions">
+            <a class="btn" href="https://wa.me/27603286865" target="_blank" rel="noopener">CHAT ON WHATSAPP ↗</a>
+            <a class="btn btn-outline" href="#services">EXPLORE SERVICES</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="container trust-grid">
+        <div><strong>General Builders</strong><span>Building and construction</span></div>
+        <div><strong>Open 24 Hours</strong><span>Contact the team any time</span></div>
+        <div><strong>Durban, KZN</strong><span>Based in Demat</span></div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-visual">
+          <div><strong>Busy Boys<br>General Builders</strong><span>Making your plans take shape.</span></div>
+        </div>
+        <div class="about-copy">
+          <div class="eyebrow">Who we are</div>
+          <div class="section-head">
+            <h2>Let's build something great.</h2>
+            <p>From the first conversation to the finishing touches, Busy Boys General Builders is here to help you move your project forward.</p>
+          </div>
+          <p>Whether you are planning a new project or improving an existing space, speak to our team about what you need. We welcome enquiries for building and general construction work.</p>
+          <ul class="check-list">
+            <li>Friendly, direct communication</li>
+            <li>Discuss your project and requirements</li>
+            <li>Contact us to arrange a quotation</li>
+          </ul>
+          <a class="btn" href="tel:+27603286865">CALL 060 328 6865</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">What we do</div>
+          <h2>Building services</h2>
+          <p>Tell us what you are looking to build, repair or improve. Contact Busy Boys General Builders to confirm the services available for your project.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card"><div class="service-number">01 / BUILD</div><h3>General Building</h3><p>Discuss your building project, requirements and plans with our team.</p></article>
+          <article class="service-card"><div class="service-number">02 / IMPROVE</div><h3>Renovations</h3><p>Enquire about upgrading, changing or improving an existing space.</p></article>
+          <article class="service-card"><div class="service-number">03 / REPAIR</div><h3>Building Repairs</h3><p>Get in touch to talk through maintenance and repair requirements.</p></article>
+          <article class="service-card"><div class="service-number">04 / FINISH</div><h3>Finishing Work</h3><p>Ask about finishing work and the details that complete a project.</p></article>
+          <article class="service-card"><div class="service-number">05 / PLAN</div><h3>Project Enquiries</h3><p>Share your ideas, scope and preferred timeline to start the conversation.</p></article>
+          <article class="service-card"><div class="service-number">06 / QUOTE</div><h3>Request a Quote</h3><p>Contact us with your project details to discuss the next steps.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-inner">
+        <div><h2>Have a project in mind?</h2><p>Let's talk about what you want to build.</p></div>
+        <a class="btn" href="https://wa.me/27603286865?text=Hi%20Busy%20Boys%20General%20Builders%2C%20I%20would%20like%20to%20request%20a%20quote." target="_blank" rel="noopener">REQUEST A QUOTE ↗</a>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-grid">
+        <div>
+          <div class="eyebrow">Get in touch</div>
+          <div class="section-head">
+            <h2>Let's talk about your project.</h2>
+            <p>Call, WhatsApp or visit us in Demat, Durban. We look forward to hearing from you.</p>
+          </div>
+          <div class="contact-details">
+            <div class="contact-item"><div class="contact-icon">☎</div><div><strong>Phone</strong><a href="tel:+27603286865">060 328 6865</a></div></div>
+            <div class="contact-item"><div class="contact-icon">⌖</div><div><strong>Address</strong><span>A446 Demat Rd, Demat, Durban, 4092, South Africa</span></div></div>
+            <div class="contact-item"><div class="contact-icon">◷</div><div><strong>Business hours</strong><span>Open 24 hours</span></div></div>
+          </div>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Busy+Boys+General+Builders+Demat+Durban" target="_blank" rel="noopener">GET DIRECTIONS ↗</a>
+        </div>
+        <div class="map-wrap">
+          <iframe
+            title="Map showing Busy Boys General Builders in Demat, Durban"
+            src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d221342.41411191944!2d30.55534836963445!3d-29.90821822912408!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1ef655c962f5a9e9%3A0xd70f6fc0e7f3de4b!2sBusy%20Boys%20General%20Builders!5e0!3m2!1sen!2sza!4v1796285972068!5m2!1sen!2sza"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© <span id="year"></span> <strong>Busy Boys General Builders</strong>. All rights reserved.</span>
+      <span>Demat · Durban · KwaZulu-Natal</span>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/27603286865" target="_blank" rel="noopener" aria-label="Chat with Busy Boys General Builders on WhatsApp">✆</a>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? '✕' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+      });
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
